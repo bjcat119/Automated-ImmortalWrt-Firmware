@@ -63,7 +63,6 @@ kmod-pppox
 luci-proto-ppp
 odhcp6c
 luci-proto-ipv6
-ipv6helper
 
 # === Homeproxy + Sing-Box + TUN TCP/UDP模式（关键）===
 luci-app-homeproxy
