@@ -1,12 +1,11 @@
 # === LUCI 核心 ===
-luci-light
-luci-compat
 luci-lib-base
+luci-i18n-base-zh-cn
 luci-lib-ipkg
 luci-app-package-manager
-luci-i18n-base-zh-cn
-luci-i18n-firewall-zh-cn
 luci-i18n-package-manager-zh-cn
+luci-app-firewall
+luci-i18n-firewall-zh-cn
 
 # === 主题 ===
 luci-theme-argon
@@ -30,6 +29,7 @@ luci-i18n-partexp-zh-cn
 # === 存储自动挂载 ===
 automount
 block-mount
+fstools
 
 # === USB 存储驱动 ===
 kmod-usb3
@@ -45,10 +45,16 @@ e2fsprogs
 
 # === 网络增强（替换默认） ===
 dnsmasq-full
-wpad-openssl
 ip-full
+firewall4
 
-# === IPv6 over PPPoE ===
+# === WiFi 驱动（WRT1900AC v2） ===
+kmod-mwlwifi
+mwlwifi-firmware-88w8864
+wpad-openssl
+iwinfo
+
+# === PPPoE + IPv6 客户端  ===
 ppp
 ppp-mod-pppoe
 kmod-pppoe
@@ -59,9 +65,12 @@ odhcp6c
 luci-proto-ipv6
 ipv6helper
 
-# === WiFi 驱动（WRT1900AC v2） ===
-kmod-mwlwifi
-mwlwifi-firmware-88w8864
+# === Homeproxy + Sing-Box + TUN TCP/UDP模式（关键）===
+luci-app-homeproxy
+luci-i18n-homeproxy-zh-cn
+sing-box
+kmod-tun
+kmod-nft-tproxy
 
 # === 系统工具 ===
 autocore
